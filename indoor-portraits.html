@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indoor portraits</title>
+<meta name="claude:search" content="An indoor portrait photography series with an interactive lighting studio: drag a key light around an illustrated face, pick classic patterns like Rembrandt, split, loop and butterfly, and adjust fill, colour temperature and background light. A masonry gallery and full-screen viewer follow. Also studio portraiture or headshots.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.studio{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+@media(max-width:820px){.studio{grid-template-columns:minmax(0,1fr)}}
+.set{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:6/5;background:#111;touch-action:none;user-select:none}
+.set svg{position:absolute;inset:0;width:100%;height:100%}
+#lamp{cursor:grab}
+#lamp:active{cursor:grabbing}
+.set .hint{position:absolute;left:12px;top:12px;font-size:13px;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:99px;pointer-events:none}
+.pat{font-family:var(--serif);font-size:32px;line-height:1.05;margin:4px 0 8px}
+</style>
+</head>
+<body data-page="indoor" data-genre="indoor">
+<main>
+  <section class="band">
+    <div class="wrap head">
+      <div><span class="kicker">Series</span><h1>Indoor portraits</h1></div>
+      <div class="meta">
+        <p class="lede" style="margin:0">Faces shaped by one window or one lamp. Quiet rooms, close distances and the shadow side given as much care as the light.</p>
+        <div><b>Approach</b>Single key light, reflector fill, available interiors</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap studio">
+      <div class="set" id="set">
+        <svg viewBox="0 0 600 500" id="sv" aria-label="Lighting studio: drag the lamp to relight the portrait">
+          <defs>
+            <radialGradient id="bgl" cx=".5" cy=".42" r=".55"><stop offset="0" id="bgc" stop-color="#6b5a4c"/><stop offset="1" stop-color="#141110"/></radialGradient>
+            <radialGradient id="key" gradientUnits="userSpaceOnUse" cx="300" cy="200" r="230"><stop offset="0" id="k0" stop-color="#ffd9b4" stop-opacity="1"/><stop offset=".45" id="k1" stop-color="#e2a57c" stop-opacity=".75"/><stop offset="1" stop-color="#e2a57c" stop-opacity="0"/></radialGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#fff6e0"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
+            <clipPath id="fig"><use href="#body"/><use href="#neck"/><use href="#face"/></clipPath>
+            <path id="body" d="M120 500 C130 410 200 370 255 360 L345 360 C400 370 470 410 480 500Z"/>
+            <rect id="neck" x="262" y="270" width="76" height="110" rx="20"/>
+            <ellipse id="face" cx="300" cy="205" rx="82" ry="104"/>
+          </defs>
+          <rect width="600" height="500" fill="url(#bgl)"/>
+          <g id="figure">
+            <use href="#body" fill="#2a1f1a"/><use href="#neck" fill="#3b2a20"/><use href="#face" fill="#3e2b21"/>
+            <rect id="fill" width="600" height="500" fill="#c08b68" clip-path="url(#fig)" opacity=".2"/>
+            <rect width="600" height="500" fill="url(#key)" clip-path="url(#fig)"/>
+            <ellipse id="nose" cx="300" cy="228" rx="14" ry="22" fill="#1d130e" opacity=".5"/>
+            <path d="M300 200 L292 236 Q300 242 308 236" fill="none" stroke="#2b1c14" stroke-width="2" opacity=".55"/>
+            <g id="eyes"><ellipse cx="268" cy="196" rx="13" ry="7" fill="#1a110c"/><ellipse cx="332" cy="196" rx="13" ry="7" fill="#1a110c"/><circle id="c1" cx="272" cy="193" r="2.6" fill="#fff"/><circle id="c2" cx="336" cy="193" r="2.6" fill="#fff"/></g>
+            <path d="M282 262 Q300 270 318 262" stroke="#5a2c22" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M214 180 C210 100 270 80 312 88 C370 92 398 140 386 190 C376 150 340 120 300 122 C258 124 226 150 214 180Z" fill="#120c09"/>
+            <path d="M140 500 C150 430 210 392 262 380 L300 440 L338 380 C390 392 450 430 460 500Z" fill="#221a16" opacity=".85"/>
+          </g>
+          <g id="lamp" tabindex="0" role="slider" aria-label="Key light position. Use arrow keys to move.">
+            <circle id="halo" r="70" fill="url(#glow)" opacity=".5"/>
+            <circle id="bulb" r="22" fill="#fff4dc" stroke="#e2a75e" stroke-width="4"/>
+          </g>
+        </svg>
+        <span class="hint">Drag the light</span>
+      </div>
+      <div class="panel" style="padding:22px">
+        <span class="note">Lighting pattern</span>
+        <p class="pat" id="pat"></p>
+        <p class="note" id="pd" style="min-height:3em"></p>
+        <div class="btns" id="pre" style="margin:14px 0 18px">
+          <button class="chip" data-x="440" data-y="90">Rembrandt</button>
+          <button class="chip" data-x="520" data-y="210">Split</button>
+          <button class="chip" data-x="390" data-y="110">Loop</button>
+          <button class="chip" data-x="300" data-y="40">Butterfly</button>
+        </div>
+        <div class="ctl"><label for="fl">Fill reflector <output id="flo"></output></label><input id="fl" type="range" min="0" max="100" value="20"></div>
+        <div class="ctl"><label for="kt">Key colour temperature <output id="kto"></output></label><input id="kt" type="range" min="2700" max="6500" step="100" value="3200"></div>
+        <div class="ctl"><label for="bg">Background light <output id="bgo"></output></label><input id="bg" type="range" min="0" max="100" value="45"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2 style="margin-bottom:20px">Portraits</h2>
+      <div class="bar"></div>
+      <div class="gal"></div>
+      <p class="note" style="margin-top:12px">Placeholder plates with sample titles. Add your photos as images/indoor/01.jpg, 02.jpg… and edit the titles in indoor-portraits.html.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+window.PHOTOS = [
+  { t: 'By the north window', c: 'Single window, no fill', tag: 'Window light', r: .8, y: '2026' },
+  { t: 'Rembrandt study', c: 'Tungsten key, 45° high', tag: 'Studio', r: .8, y: '2026' },
+  { t: 'Reading', c: 'Lamp light', tag: 'Window light', r: 1.33, y: '2025' },
+  { t: 'Split', c: 'Hard side light', tag: 'Studio', r: .75, y: '2026' },
+  { t: 'Kitchen, late', c: 'Overhead pendant', tag: 'Interiors', r: 1, y: '2025' },
+  { t: 'Profile in blue', c: 'Daylight + tungsten mix', tag: 'Studio', r: .8, y: '2026' },
+  { t: 'Stairwell', c: 'Light from above', tag: 'Interiors', r: .7, y: '2026' },
+  { t: 'Curtain light', c: 'Diffused through linen', tag: 'Window light', r: 1.25, y: '2026' }
+];
+</script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const sv = $('sv'), lamp = $('lamp');
+  let L = { x: 440, y: 90 };
+  const kelvin = k => { // rough blackbody tint
+    const t = (k - 2700) / 3800;
+    const mix = (a, b) => Math.round(a + (b - a) * t);
+    return [`rgb(${mix(255, 236)},${mix(196, 240)},${mix(140, 255)})`, `rgb(${mix(226, 196)},${mix(160, 170)},${mix(118, 160)})`];
+  };
+  const PATS = [
+    { test: (ax, ay) => Math.abs(ax) < 25 && ay > 25, n: 'Butterfly', d: 'Light high and straight on: a small butterfly-shaped shadow under the nose. Classic glamour light.' },
+    { test: (ax) => Math.abs(ax) < 25, n: 'Flat front light', d: 'Light at camera height: few shadows, little modelling. Raise it or move it to the side to carve the face.' },
+    { test: (ax, ay) => Math.abs(ax) < 50 && ay > 5, n: 'Loop', d: 'About 30° off-axis and slightly high: the nose shadow loops down toward the cheek. Flattering for most faces.' },
+    { test: (ax, ay) => Math.abs(ax) < 70 && ay > 5, n: 'Rembrandt', d: 'About 45° to the side and above: a small triangle of light on the shadow-side cheek. Painterly and moody.' },
+    { test: (ax) => Math.abs(ax) >= 70 && Math.abs(ax) <= 110, n: 'Split', d: 'Light at 90°: half the face lit, half in shadow. Dramatic and graphic.' },
+    { test: (ax) => Math.abs(ax) > 110, n: 'Rim light', d: 'Light from behind and to the side: only the edge glows. Usually paired with a key.' },
+    { test: () => true, n: 'Under light', d: 'Light from below: unnatural shadows climb the face. The horror-film look.' }
+  ];
+  const draw = () => {
+    lamp.setAttribute('transform', `translate(${L.x} ${L.y})`);
+    const dx = L.x - 300, dy = L.y - 205, d = Math.hypot(dx, dy) || 1;
+    const ax = Math.max(-150, Math.min(150, dx / 2.2)), ay = -dy / 2.6;
+    const behind = Math.abs(ax) > 110;
+    const k = $('key');
+    k.setAttribute('cx', 300 + dx / d * (behind ? 110 : 60));
+    k.setAttribute('cy', 205 + dy / d * 70);
+    k.setAttribute('r', behind ? 120 : 160 + Math.min(120, 26000 / d));
+    const [c0, c1] = kelvin(+$('kt').value);
+    $('k0').setAttribute('stop-color', c0); $('k1').setAttribute('stop-color', c1);
+    $('halo').setAttribute('fill-opacity', 1); $('bulb').setAttribute('fill', c0);
+    $('nose').setAttribute('cx', 300 - dx / d * 16); $('nose').setAttribute('cy', 232 - dy / d * 16 + 4);
+    $('nose').setAttribute('opacity', (behind ? .1 : .65) * (1 - $('fl').value / 140));
+    $('c1').setAttribute('cx', 268 + dx / d * 5); $('c1').setAttribute('cy', 196 + dy / d * 3);
+    $('c2').setAttribute('cx', 332 + dx / d * 5); $('c2').setAttribute('cy', 196 + dy / d * 3);
+    const front = !behind && ay > -10;
+    $('c1').setAttribute('opacity', front ? 1 : 0); $('c2').setAttribute('opacity', front ? 1 : 0);
+    const p = PATS.find(p => p.test(ax, ay));
+    $('pat').textContent = p.n; $('pd').textContent = p.d;
+    lamp.setAttribute('aria-valuetext', p.n);
+  };
+  const fill = () => { $('fill').setAttribute('opacity', .08 + $('fl').value / 100 * .5); $('flo').textContent = $('fl').value + '%'; draw(); };
+  const temp = () => { $('kto').textContent = $('kt').value + ' K'; draw(); };
+  const bgl = () => { const v = $('bg').value / 100; $('bgc').setAttribute('stop-color', `rgb(${20 + 107 * v | 0},${17 + 90 * v | 0},${16 + 76 * v | 0})`); $('bgo').textContent = $('bg').value + '%'; };
+  $('fl').addEventListener('input', fill); $('kt').addEventListener('input', temp); $('bg').addEventListener('input', bgl);
+
+  const toSvg = e => { const r = sv.getBoundingClientRect(), s = Math.max(600 / r.width, 500 / r.height); return { x: Math.max(20, Math.min(580, (e.clientX - r.left - (r.width - 600 / s) / 2) * s)), y: Math.max(20, Math.min(480, (e.clientY - r.top - (r.height - 500 / s) / 2) * s)) }; };
+  let dragging = false;
+  sv.addEventListener('pointerdown', e => { dragging = true; sv.setPointerCapture(e.pointerId); L = toSvg(e); draw(); });
+  sv.addEventListener('pointermove', e => { if (dragging) { L = toSvg(e); draw(); } });
+  sv.addEventListener('pointerup', () => dragging = false);
+  lamp.addEventListener('keydown', e => {
+    const m = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -15], ArrowDown: [0, 15] }[e.key];
+    if (m) { e.preventDefault(); L = { x: Math.max(20, Math.min(580, L.x + m[0])), y: Math.max(20, Math.min(480, L.y + m[1])) }; draw(); }
+  });
+  $('pre').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; L = { x: +b.dataset.x, y: +b.dataset.y }; draw(); });
+  fill(); temp(); bgl();
+}
+</script>
+</body>
+</html>

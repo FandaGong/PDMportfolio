@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outdoor portraits</title>
+<meta name="claude:search" content="An outdoor portrait photography series with a time-of-day dial: drag the sun along its arc from dawn to blue hour and the whole gallery is regraded to match golden hour, midday or twilight light. Includes a masonry gallery with a full-screen viewer. Also environmental or natural-light portraiture.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.sky{position:relative;border-radius:6px;overflow:hidden;height:clamp(200px,26vw,300px);background:linear-gradient(var(--s1,#86b8e0),var(--s2,#e8f0f4));transition:background .2s}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky .ph-name{position:absolute;left:20px;bottom:16px;font-family:var(--serif);font-size:clamp(32px,4vw,52px);line-height:1;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.sky .clock{position:absolute;right:20px;bottom:20px;font-size:18px;color:#fff;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.35);padding:4px 14px;border-radius:99px}
+.timebar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:14px}
+.gal .ph::after{content:"";position:absolute;inset:0;background:var(--tint,transparent);mix-blend-mode:soft-light;pointer-events:none;opacity:var(--ta,0)}
+.gal .ph img{filter:brightness(var(--br,1)) saturate(var(--sa,1))}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px;margin-top:20px}
+.tips div{border-top:2px solid var(--line);padding-top:12px}
+.tips div.on{border-color:var(--acc)}
+.tips b{display:block;font-weight:600;margin-bottom:4px}
+</style>
+</head>
+<body data-page="outdoor" data-genre="outdoor">
+<main>
+  <section class="band">
+    <div class="wrap head">
+      <div><span class="kicker">Series</span><h1>Outdoor portraits</h1></div>
+      <div class="meta">
+        <p class="lede" style="margin:0">People in their places: parks, rooftops, beaches and streets, timed to the hour when the light is kindest.</p>
+        <div><b>Approach</b>Natural light, open shade and backlight at golden hour</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="sky" id="sky">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M40 290 Q500 -150 960 290" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="4 8" vector-effect="non-scaling-stroke"/>
+          <path d="M0 300 L0 250 Q150 220 300 245 T650 235 T1000 250 L1000 300Z" fill="#000" opacity=".25"/>
+        </svg>
+        <div id="sun" style="position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff6dc;box-shadow:0 0 60px 20px rgba(255,220,150,.6)"></div>
+        <span class="ph-name" id="pn"></span>
+        <span class="clock" id="clk"></span>
+      </div>
+      <div class="timebar">
+        <input type="range" id="hr" min="300" max="1230" value="1095" step="5" aria-label="Time of day">
+        <div class="btns"><button class="chip" data-h="370">Sunrise</button><button class="chip" data-h="720">Midday</button><button class="chip" data-h="1095">Golden hour</button><button class="chip" data-h="1180">Blue hour</button></div>
+      </div>
+      <div class="tips" id="tips">
+        <div data-p="Blue hour"><b>Blue hour</b>Cool, even twilight. Pair it with warm practical lights.</div>
+        <div data-p="Golden hour"><b>Golden hour</b>Low warm sun. Put it behind the subject for rim light.</div>
+        <div data-p="Midday"><b>Midday</b>Hard overhead light. Find open shade or use a scrim.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="bar"></div>
+      <div class="gal" id="gal"></div>
+      <p class="note" style="margin-top:12px">The time-of-day dial regrades these frames. Placeholder plates with sample titles: add your photos as images/outdoor/01.jpg, 02.jpg… and edit the titles in outdoor-portraits.html.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+window.PHOTOS = [
+  { t: 'Into the sun', c: 'Backlit, 6:40 pm', tag: 'Golden hour', r: .8, y: '2026' },
+  { t: 'Rooftop', c: 'Open shade', tag: 'City', r: 1.33, y: '2026' },
+  { t: 'Salt hair', c: 'Beach, late afternoon', tag: 'Golden hour', r: .75, y: '2025' },
+  { t: 'Crosswalk', c: 'Overcast', tag: 'City', r: .8, y: '2026' },
+  { t: 'Long grass', c: 'Low sun, 85mm', tag: 'Golden hour', r: 1.5, y: '2026' },
+  { t: 'Bench, park', c: 'Dappled shade', tag: 'Park', r: 1, y: '2025' },
+  { t: 'Under the fig', c: 'Midday, open shade', tag: 'Park', r: .8, y: '2026' },
+  { t: 'Last light', c: 'Blue hour', tag: 'City', r: 1.33, y: '2026' }
+];
+</script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // minutes since midnight -> grade; times based on a typical summer day
+  const K = [
+    { m: 300, s1: '#0d1530', s2: '#2a3d6e', tint: '#1b3f9a', ta: .6, br: .62, sa: .7, n: 'Night' },
+    { m: 345, s1: '#1f3268', s2: '#7d84b4', tint: '#3256b8', ta: .55, br: .78, sa: .8, n: 'Blue hour' },
+    { m: 380, s1: '#5c6fa8', s2: '#ffb27a', tint: '#ff9a4a', ta: .55, br: .95, sa: 1.15, n: 'Golden hour' },
+    { m: 450, s1: '#7fb0de', s2: '#ffe3b5', tint: '#ffc27a', ta: .3, br: 1, sa: 1.05, n: 'Morning' },
+    { m: 720, s1: '#4f9be0', s2: '#d8ecf8', tint: '#ffffff', ta: .15, br: 1.08, sa: .95, n: 'Midday' },
+    { m: 1020, s1: '#6aa4d8', s2: '#ffe2b0', tint: '#ffc27a', ta: .3, br: 1.02, sa: 1.05, n: 'Afternoon' },
+    { m: 1095, s1: '#e8925a', s2: '#ffd08a', tint: '#ff8a30', ta: .6, br: .98, sa: 1.2, n: 'Golden hour' },
+    { m: 1160, s1: '#2c3a78', s2: '#c27a8a', tint: '#3a5ac0', ta: .55, br: .8, sa: .85, n: 'Blue hour' },
+    { m: 1230, s1: '#0b1028', s2: '#1f2c58', tint: '#1b3f9a', ta: .6, br: .6, sa: .7, n: 'Night' }
+  ];
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => 'rgb(' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t)).join(',') + ')';
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const sky = $('sky'), gal = $('gal'), sun = $('sun');
+  const set = m => {
+    let i = K.findIndex(k => k.m > m); if (i <= 0) i = i === 0 ? 1 : K.length - 1;
+    const a = K[i - 1], b = K[i], t = Math.min(1, Math.max(0, (m - a.m) / (b.m - a.m)));
+    sky.style.setProperty('--s1', mix(a.s1, b.s1, t)); sky.style.setProperty('--s2', mix(a.s2, b.s2, t));
+    gal.style.setProperty('--tint', mix(a.tint, b.tint, t)); gal.style.setProperty('--ta', lerp(a.ta, b.ta, t));
+    gal.style.setProperty('--br', lerp(a.br, b.br, t)); gal.style.setProperty('--sa', lerp(a.sa, b.sa, t));
+    const name = t < .5 ? a.n : b.n;
+    $('pn').textContent = name;
+    const hh = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
+    $('clk').textContent = `${(hh + 11) % 12 + 1}:${mm} ${hh < 12 ? 'am' : 'pm'}`;
+    // sun along the arc, from 6am to 7:30pm
+    const p = (m - 360) / (1170 - 360), x = 4 + 92 * p;
+    const yy = 96.7 - 4 * p * (1 - p) * 73.7;
+    sun.style.left = x + '%'; sun.style.top = Math.max(-10, yy) + '%';
+    sun.style.opacity = p < -.02 || p > 1.02 ? 0 : 1;
+    sun.style.background = mix('#ffb36b', '#fffbe8', Math.min(1, 4 * p * (1 - p)));
+    $('tips').querySelectorAll('div').forEach(d => d.classList.toggle('on', d.dataset.p === name));
+  };
+  const hr = $('hr');
+  hr.addEventListener('input', () => set(+hr.value));
+  document.querySelector('.timebar .btns').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) { hr.value = b.dataset.h; set(+hr.value); } });
+  set(+hr.value);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockatoo Island</title>
+<meta name="claude:search" content="A photography series about an island shipyard in a harbour: sandstone cliffs, cranes, workshops and water. Visitors explore an illustrated island map whose hotspots open photos from each location, drag a colour-to-monochrome comparison slider, and browse a gallery. Also an industrial heritage or architectural photo essay.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.map{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:linear-gradient(#1f3445,#14232f)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.spot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.spot::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 30%,transparent);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--acc) 0%,transparent)}}
+.spot span{position:absolute;left:50%;top:calc(100% - 4px);transform:translateX(-50%);white-space:nowrap;font-size:13px;background:rgba(10,8,6,.78);padding:2px 10px;border-radius:99px;pointer-events:none}
+.spot:hover::before,.spot[aria-pressed=true]::before{background:#fff}
+.loc{min-height:160px}
+.loc img{border-radius:4px;margin-bottom:12px;aspect-ratio:3/2;object-fit:cover;width:100%;cursor:zoom-in}
+.cmp{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .mono{filter:grayscale(1) contrast(1.35) brightness(.95);clip-path:inset(0 0 0 var(--x))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;pointer-events:none}
+.cmp .line::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:20px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lab{position:absolute;top:12px;font-size:13px;background:rgba(0,0,0,.6);padding:2px 10px;border-radius:99px;pointer-events:none}
+</style>
+</head>
+<body data-page="cockatoo" data-genre="cockatoo">
+<main>
+  <section class="band">
+    <div class="wrap head">
+      <div><span class="kicker">Series</span><h1>Cockatoo Island</h1></div>
+      <div class="meta">
+        <p class="lede" style="margin:0">A day on the harbour island: convict-cut sandstone, rusted cranes, cavernous workshops and the water all around. Tap a point on the map to walk the island.</p>
+        <div><b>Approach</b>Architecture, texture and industrial scale</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap two" style="align-items:start">
+      <div class="map" id="map">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><pattern id="wv" width="40" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 Q10 2 20 7 T40 7" stroke="#2c4a60" fill="none"/></pattern></defs>
+          <rect width="800" height="500" fill="url(#wv)"/>
+          <path d="M150 230 C160 150 260 110 360 120 C460 95 560 120 630 170 C700 215 690 300 620 340 C540 390 420 395 320 380 C220 365 140 320 150 230Z" fill="#7d5a3c"/>
+          <path d="M160 225 C170 155 265 118 360 128 C455 104 555 128 622 175 C690 220 680 296 614 333 C536 380 420 386 322 372 C226 358 150 314 160 225Z" fill="#a9794f"/>
+          <path d="M300 170 C360 150 470 150 520 190 C560 230 520 290 440 300 C360 310 290 280 280 230 C276 200 285 180 300 170Z" fill="#c69a6a"/>
+          <g fill="#3a3533"><rect x="470" y="300" width="90" height="40"/><rect x="200" y="260" width="70" height="50"/><rect x="560" y="200" width="50" height="70"/></g>
+          <g stroke="#1f1c1c" stroke-width="4" fill="none"><path d="M640 320 V250 L700 240"/><path d="M180 300 V240 L130 232"/></g>
+          <rect x="230" y="330" width="110" height="20" fill="#2c4a60" stroke="#7d5a3c" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="panel loc" id="loc" style="padding:20px" aria-live="polite">
+        <h3 id="lt">Choose a location</h3>
+        <p class="note" id="ld" style="margin-top:8px">Five stops around the island. Each opens the photographs made there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" style="padding-top:0;margin-bottom:24px">
+        <h2>Colour or monochrome?</h2>
+        <p class="lede" style="margin:0">Drag across the frame. Sandstone and rust sing in colour; in black and white the island becomes pure structure and shadow.</p>
+      </div>
+      <div class="cmp" id="cmp">
+        <img id="c1" alt="Cockatoo Island in colour">
+        <img id="c2" class="mono" alt="The same frame in black and white">
+        <span class="lab" style="left:12px">Colour</span><span class="lab" style="right:12px">Monochrome</span>
+        <div class="line"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare colour and monochrome" id="cr">
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2 style="margin-bottom:20px">The full set</h2>
+      <div class="bar"></div>
+      <div class="gal"></div>
+      <p class="note" style="margin-top:12px">Placeholder plates with sample titles. Add your photos as images/cockatoo/01.jpg, 02.jpg… and edit the titles in cockatoo-island.html.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+window.PHOTOS = [
+  { t: 'Turbine Hall', c: 'Light through the high windows', tag: 'Industrial', r: 1.5, y: '2026', at: 'turbine' },
+  { t: 'Crane at dusk', c: 'Silhouette over the water', tag: 'Waterfront', r: .8, y: '2026', at: 'wharf' },
+  { t: 'Cut stone', c: 'Tool marks in the sandstone', tag: 'Heritage', r: 1.33, y: '2026', at: 'precinct' },
+  { t: 'Dry dock', c: 'Looking down the steps', tag: 'Industrial', r: 1.5, y: '2026', at: 'dock' },
+  { t: 'Ferry wake', c: 'From the wharf', tag: 'Waterfront', r: 1.33, y: '2026', at: 'wharf' },
+  { t: 'Barracks window', c: 'Afternoon light', tag: 'Heritage', r: .75, y: '2026', at: 'precinct' },
+  { t: 'Tunnel', c: 'Through the island', tag: 'Industrial', r: 1, y: '2026', at: 'tunnel' },
+  { t: 'Clifftop view', c: 'Harbour panorama', tag: 'Waterfront', r: 1.8, y: '2026', at: 'precinct' },
+  { t: 'Rust and rivets', c: 'Detail', tag: 'Industrial', r: 1, y: '2026', at: 'turbine' },
+  { t: 'Slipway', c: 'Low tide', tag: 'Waterfront', r: 1.5, y: '2026', at: 'dock' }
+];
+</script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+<script>
+{
+  const LOCS = [
+    { id: 'precinct', n: 'Convict precinct', d: 'The sandstone clifftop and its barracks, cut by hand.', x: 50, y: 40 },
+    { id: 'turbine', n: 'Turbine Hall', d: 'Workshops of industrial scale, steel and skylight.', x: 64, y: 66 },
+    { id: 'dock', n: 'Docks', d: 'Stepped stone dry docks once holding whole ships.', x: 36, y: 70 },
+    { id: 'wharf', n: 'Wharf and cranes', d: 'Where the ferry lands and the cranes stand over the water.', x: 82, y: 58 },
+    { id: 'tunnel', n: 'Tunnel', d: 'A passage cut straight through the island.', x: 26, y: 50 }
+  ];
+  const map = document.getElementById('map'), P = window.PHOTOS_READY;
+  map.insertAdjacentHTML('beforeend', LOCS.map(l => `<button class="spot" style="left:${l.x}%;top:${l.y}%" data-l="${l.id}" aria-pressed="false" aria-label="${l.n}"><span>${l.n}</span></button>`).join(''));
+  const loc = document.getElementById('loc');
+  const pick = id => {
+    const l = LOCS.find(x => x.id === id), list = P.map((p, i) => i).filter(i => P[i].at === id);
+    map.querySelectorAll('.spot').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === id));
+    loc.innerHTML = `<img src="${P[list[0]].img}" alt="${P[list[0]].t}" data-open="${list[0]}"><h3>${l.n}</h3><p class="note" style="margin:8px 0 14px">${l.d} ${list.length} photograph${list.length > 1 ? 's' : ''}.</p><button class="btn" data-open="${list[0]}">View photographs</button>`;
+    loc.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => window.openLB(+b.dataset.open, list)));
+  };
+  map.addEventListener('click', e => { const b = e.target.closest('.spot'); if (b) pick(b.dataset.l); });
+  pick('precinct');
+
+  const src = P[0].img;
+  document.getElementById('c1').src = src; document.getElementById('c2').src = src;
+  const cmp = document.getElementById('cmp');
+  document.getElementById('cr').addEventListener('input', e => cmp.style.setProperty('--x', e.target.value + '%'));
+  // keep the compare frame in step if a real photo loads
+  const t = new Image(); t.onload = () => { document.getElementById('c1').src = t.src; document.getElementById('c2').src = t.src; }; t.src = 'images/cockatoo/01.jpg';
+}
+</script>
+</body>
+</html>

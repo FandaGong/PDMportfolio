@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food photography</title>
+<meta name="claude:search" content="The food photography series of a portfolio: a masonry gallery with a magnifying loupe on hover and a full-screen viewer. Visitors also style their own overhead flat-lay by dragging ingredients across a wooden table with a rule-of-thirds grid. Also called culinary or still-life photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.table{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#5a3420,#2d1a10);touch-action:none;user-select:none}
+.table::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 38px,rgba(0,0,0,.18) 38px 40px)}
+.table .it{position:absolute;cursor:grab;filter:drop-shadow(8px 12px 6px rgba(0,0,0,.45));transition:filter .2s}
+.table .it:active{cursor:grabbing;filter:drop-shadow(14px 22px 10px rgba(0,0,0,.4))}
+.table .it svg{width:100%;height:100%;display:block}
+.thirds{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.33% - 1px),rgba(255,255,255,.5) 0 calc(33.33% + 1px),transparent 0 calc(66.66% - 1px),rgba(255,255,255,.5) 0 calc(66.66% + 1px),transparent 0),linear-gradient(0deg,transparent calc(33.33% - 1px),rgba(255,255,255,.5) 0 calc(33.33% + 1px),transparent 0 calc(66.66% - 1px),rgba(255,255,255,.5) 0 calc(66.66% + 1px),transparent 0);transition:opacity .3s}
+.thirds.off{opacity:0}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .5s}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+.shots{display:flex;gap:8px;overflow-x:auto;margin-top:12px;min-height:64px}
+.shots img{flex:none;height:60px;border-radius:3px;border:1px solid var(--line)}
+</style>
+</head>
+<body data-page="food" data-genre="food" data-loupe>
+<main>
+  <section class="band">
+    <div class="wrap head">
+      <div><span class="kicker">Series</span><h1>Food photography</h1></div>
+      <div class="meta">
+        <p class="lede" style="margin:0">Overhead tables, raking side light and close detail: food photographed as colour, texture and gesture. Hover any frame to look through the loupe.</p>
+        <div><b>Approach</b>Natural window light, styled flat-lays and macro detail</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="bar"></div>
+      <div class="gal"></div>
+      <p class="note" style="margin-top:12px">Placeholder plates with sample titles. Add your photos as images/food/01.jpg, 02.jpg… and edit the titles in food.html.</p>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap two">
+      <div>
+        <h2>Style the flat-lay</h2>
+        <p class="lede" style="margin-top:14px">Drag the plate, herbs and cutlery around the table. Put the hero on a third, leave breathing room, then take the shot.</p>
+        <div class="btns" style="margin-top:20px">
+          <button class="btn" id="snap">Take the shot</button>
+          <button class="btn ghost" id="grid" aria-pressed="true">Hide thirds</button>
+          <button class="btn ghost" id="scatter">Scatter</button>
+        </div>
+        <div class="shots" id="shots" aria-label="Your shots"><span class="note">Your shots appear here.</span></div>
+      </div>
+      <div class="table" id="table" aria-label="Styling table: drag items to arrange"><div class="thirds" id="thirds"></div><div class="flash" id="flash"></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+window.PHOTOS = [
+  { t: 'Tomato, salt, oil', c: 'Overhead, window light', tag: 'Flat-lay', r: 1, y: '2026' },
+  { t: 'Sunday bread', c: 'Side light on crust', tag: 'Detail', r: .8, y: '2026' },
+  { t: 'Citrus on stone', c: 'Hard noon light', tag: 'Flat-lay', r: 1.5, y: '2025' },
+  { t: 'Dumplings, steam', c: 'Backlit, 1/250 s', tag: 'Action', r: 1.33, y: '2026' },
+  { t: 'Market herbs', c: 'Macro', tag: 'Detail', r: .75, y: '2025' },
+  { t: 'Breakfast for two', c: 'Overhead', tag: 'Flat-lay', r: 1.25, y: '2026' },
+  { t: 'Pouring honey', c: 'Freeze motion', tag: 'Action', r: .8, y: '2025' },
+  { t: 'Figs and plum', c: 'Dark and moody', tag: 'Detail', r: 1.5, y: '2026' },
+  { t: 'Noodle pull', c: 'Chopsticks mid-lift', tag: 'Action', r: 1, y: '2026' }
+];
+</script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+<script>
+{
+  const T = document.getElementById('table');
+  const items = [
+    { k: 'plate', w: 34, svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f2ede4"/><circle cx="50" cy="50" r="34" fill="#fbf8f2" stroke="#ddd5c8"/><ellipse cx="44" cy="46" rx="16" ry="12" fill="#d8452b"/><ellipse cx="58" cy="56" rx="12" ry="9" fill="#f2b134"/><circle cx="48" cy="58" r="5" fill="#5f8f3a"/><circle cx="56" cy="42" r="4" fill="#5f8f3a"/></svg>' },
+    { k: 'bowl', w: 18, svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2c3a3f"/><circle cx="50" cy="50" r="36" fill="#e7c27a"/><circle cx="40" cy="42" r="6" fill="#9c5a2c"/><circle cx="58" cy="56" r="5" fill="#9c5a2c"/></svg>' },
+    { k: 'fork', w: 4, h: 6, svg: '<svg viewBox="0 0 20 120"><rect x="8" y="34" width="4" height="84" rx="2" fill="#cfc8bd"/><path d="M3 2 v26 q7 10 14 0 v-26 M7.5 2 v22 M12.5 2 v22" stroke="#cfc8bd" stroke-width="3" fill="none"/></svg>' },
+    { k: 'knife', w: 4, h: 6, svg: '<svg viewBox="0 0 20 120"><rect x="7" y="62" width="6" height="56" rx="3" fill="#3b2416"/><path d="M7 64 V8 Q14 0 14 14 V64Z" fill="#d8d2c8"/></svg>' },
+    { k: 'basil', w: 12, svg: '<svg viewBox="0 0 100 100"><g fill="#4f8a3a"><ellipse cx="40" cy="40" rx="22" ry="12" transform="rotate(-30 40 40)"/><ellipse cx="62" cy="54" rx="22" ry="12" transform="rotate(40 62 54)"/><ellipse cx="44" cy="66" rx="18" ry="10" transform="rotate(-70 44 66)"/></g></svg>' },
+    { k: 'lemon', w: 11, svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#f3d23d"/><circle cx="50" cy="50" r="36" fill="#fbeea0"/><g stroke="#f3d23d" stroke-width="3">' + Array.from({ length: 8 }, (_, i) => `<line x1="50" y1="50" x2="${50 + 34 * Math.cos(i * .785)}" y2="${50 + 34 * Math.sin(i * .785)}"/>`).join('') + '</g></svg>' },
+    { k: 'linen', w: 26, svg: '<svg viewBox="0 0 100 70"><rect width="100" height="70" rx="3" fill="#c8bba6"/><path d="M0 12 H100 M0 58 H100" stroke="#8f7f69" stroke-width="2"/></svg>' },
+    { k: 'salt', w: 8, svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1d1d1d"/>' + Array.from({ length: 20 }, (_, i) => `<rect x="${30 + (i * 37) % 40}" y="${30 + (i * 23) % 40}" width="5" height="5" fill="#fff"/>`).join('') + '</svg>' }
+  ];
+  const home = [[38, 22], [72, 12], [26, 34], [62, 34], [70, 58], [12, 70], [8, 8], [84, 70]];
+  T.insertAdjacentHTML('afterbegin', items.map((it, i) => `<div class="it" data-k="${it.k}" style="width:${it.w}%;aspect-ratio:${it.h ? 1 / it.h : it.k === 'linen' ? 100 / 70 : 1};left:${home[i][0]}%;top:${home[i][1]}%;z-index:${it.k === 'linen' ? 1 : 2 + i}">${it.svg}</div>`).join(''));
+  let drag = null, z = 20;
+  T.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.it'); if (!el) return;
+    const r = T.getBoundingClientRect(), b = el.getBoundingClientRect();
+    drag = { el, dx: e.clientX - b.left, dy: e.clientY - b.top, r };
+    el.style.zIndex = ++z; el.setPointerCapture(e.pointerId);
+  });
+  T.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const { el, dx, dy, r } = drag;
+    el.style.left = ((e.clientX - r.left - dx) / r.width * 100) + '%';
+    el.style.top = ((e.clientY - r.top - dy) / r.height * 100) + '%';
+  });
+  addEventListener('pointerup', () => drag = null);
+
+  const thirds = document.getElementById('thirds'), gb = document.getElementById('grid');
+  gb.addEventListener('click', () => { const off = thirds.classList.toggle('off'); gb.textContent = off ? 'Show thirds' : 'Hide thirds'; gb.setAttribute('aria-pressed', !off); });
+  document.getElementById('scatter').addEventListener('click', () => T.querySelectorAll('.it').forEach(el => { el.style.left = (Math.random() * 75) + '%'; el.style.top = (Math.random() * 70) + '%'; }));
+
+  // "Take the shot": render the table to an SVG snapshot
+  const shots = document.getElementById('shots'), flash = document.getElementById('flash');
+  document.getElementById('snap').addEventListener('click', () => {
+    flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+    const W = 160, H = 100;
+    const parts = [...T.querySelectorAll('.it')].sort((a, b) => a.style.zIndex - b.style.zIndex).map(el => {
+      const x = parseFloat(el.style.left) / 100 * W, y = parseFloat(el.style.top) / 100 * H, w = parseFloat(el.style.width) / 100 * W;
+      const h = el.offsetHeight / el.offsetWidth * w;
+      return el.innerHTML.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+    }).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 2}" height="${H * 2}"><defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3420"/><stop offset="1" stop-color="#2d1a10"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#w)"/>${parts}</svg>`;
+    shots.querySelector('.note')?.remove();
+    const im = new Image(); im.alt = 'Your flat-lay shot'; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    shots.prepend(im);
+  });
+}
+</script>
+</body>
+</html>

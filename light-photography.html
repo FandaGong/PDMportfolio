@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light photography</title>
+<meta name="claude:search" content="A light photography series of long exposures, light trails and light painting, with an interactive night canvas. Visitors draw glowing strokes with a torch, sparkler, rainbow or orb brush, choose colours and shutter length so trails fade like a real exposure, or switch to bulb mode to keep everything. Also long-exposure or light-painting photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.lp{position:relative;border-radius:6px;overflow:hidden;background:#050407;height:clamp(360px,58vh,620px);touch-action:none;cursor:crosshair}
+.lp canvas{position:absolute;inset:0;width:100%;height:100%}
+.lp .hud{position:absolute;left:12px;top:12px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px;pointer-events:none}
+.lp .hud span{background:rgba(255,255,255,.08);padding:3px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
+.lp .rec{color:#ff5c93}
+.tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:14px}
+.sw{display:flex;gap:6px}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;background:var(--c);box-shadow:0 0 14px var(--c)}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.sw button.rb{background:conic-gradient(#ff3d3d,#ffd23d,#3dff8b,#3dd9ff,#7c5cff,#ff3df0,#ff3d3d)}
+.shut{display:flex;align-items:center;gap:10px;min-width:240px;flex:1}
+.shut label{font-size:14px;color:var(--dim);white-space:nowrap}
+.shut output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.5em}
+</style>
+</head>
+<body data-page="light" data-genre="light">
+<main>
+  <section class="band">
+    <div class="wrap head">
+      <div><span class="kicker">Series</span><h1>Light photography</h1></div>
+      <div class="meta">
+        <p class="lede" style="margin:0">The shutter stays open and light writes the picture: car trails, star arcs, sparklers and torches swung through the dark.</p>
+        <div><b>Approach</b>Tripod, 2 to 30 second exposures, bulb mode, handheld light sources</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="lp" id="lp" aria-label="Light painting canvas: draw with your pointer or finger">
+        <canvas id="cv"></canvas>
+        <div class="hud"><span class="rec" id="rec">● Shutter open</span><span id="hs"></span><span>Draw to paint with light</span></div>
+      </div>
+      <div class="tools">
+        <div class="seg chipset btns" id="brush" role="group" aria-label="Light source">
+          <button class="chip" aria-pressed="true" data-b="torch">Torch</button>
+          <button class="chip" aria-pressed="false" data-b="spark">Sparkler</button>
+          <button class="chip" aria-pressed="false" data-b="orb">Orb</button>
+        </div>
+        <div class="sw" id="sw" role="group" aria-label="Colour">
+          <button style="--c:#ff5c93" aria-pressed="true" aria-label="Pink" data-c="#ff5c93"></button>
+          <button style="--c:#ffd23d" aria-pressed="false" aria-label="Amber" data-c="#ffd23d"></button>
+          <button style="--c:#3dd9ff" aria-pressed="false" aria-label="Cyan" data-c="#3dd9ff"></button>
+          <button style="--c:#ffffff" aria-pressed="false" aria-label="White" data-c="#ffffff"></button>
+          <button class="rb" aria-pressed="false" aria-label="Rainbow" data-c="rainbow"></button>
+        </div>
+        <div class="shut"><label for="sh">Shutter</label><input type="range" id="sh" min="1" max="31" value="31" aria-label="Shutter length"><output id="sho"></output></div>
+        <div class="btns"><button class="btn ghost" id="demo">Demo</button><button class="btn" id="clear">New exposure</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2 style="margin-bottom:20px">Exposures</h2>
+      <div class="bar"></div>
+      <div class="gal"></div>
+      <p class="note" style="margin-top:12px">Placeholder plates with sample titles. Add your photos as images/light/01.jpg, 02.jpg… and edit the titles in light-photography.html.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+window.PHOTOS = [
+  { t: 'Overpass, 20 s', c: 'Traffic trails', tag: 'Trails', r: 1.5, y: '2026', seed: 1 },
+  { t: 'Spin', c: 'LED orb, 15 s', tag: 'Light painting', r: 1, y: '2026', seed: 2 },
+  { t: 'Scribble', c: 'Torch, bulb mode', tag: 'Light painting', r: 1.33, y: '2025', seed: 3 },
+  { t: 'Harbour bridge lights', c: '30 s', tag: 'Trails', r: 1.8, y: '2026', seed: 4 },
+  { t: 'Sparkler names', c: '8 s', tag: 'Light painting', r: .8, y: '2026', seed: 5 },
+  { t: 'Ferris wheel', c: '6 s', tag: 'Trails', r: 1, y: '2026', seed: 8 },
+  { t: 'Rings', c: 'Fibre-optic wand', tag: 'Light painting', r: 1.25, y: '2026', seed: 9 },
+  { t: 'Night road', c: '25 s', tag: 'Trails', r: 1.5, y: '2025', seed: 12 }
+];
+</script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const lp = $('lp'), cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = lp.clientWidth; H = lp.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#050407'; ctx.fillRect(0, 0, W, H); };
+  const ro = new ResizeObserver(size); ro.observe(lp);
+
+  let brush = 'torch', color = '#ff5c93', hue = 0, last = null, parts = [], opened = performance.now(), frame = 0;
+  const shutterSec = () => { const v = +$('sh').value; return v === 31 ? Infinity : v; };
+  const showShutter = () => { const s = shutterSec(); $('sho').textContent = s === Infinity ? 'Bulb' : s + ' s'; };
+  const col = () => color === 'rainbow' ? `hsl(${(hue += 2) % 360} 100% 60%)` : color;
+
+  const stroke = (a, b) => {
+    const c = col();
+    ctx.globalCompositeOperation = 'lighter';
+    if (brush === 'torch') {
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.shadowBlur = 24; ctx.shadowColor = c;
+      ctx.strokeStyle = c; ctx.globalAlpha = .55; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.globalAlpha = .9; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    } else if (brush === 'spark') {
+      for (let i = 0; i < 6; i++) { const ang = Math.random() * 6.28, sp = 1 + Math.random() * 3; parts.push({ x: b.x, y: b.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 1, c }); }
+      ctx.globalAlpha = .9; ctx.fillStyle = '#fff6d0'; ctx.beginPath(); ctx.arc(b.x, b.y, 2.5, 0, 6.28); ctx.fill();
+    } else {
+      const t = performance.now() / 120;
+      for (let k = 0; k < 6; k++) { const ang = t + k * 1.047, R = 34; ctx.globalAlpha = .7; ctx.fillStyle = color === 'rainbow' ? `hsl(${k * 60} 100% 60%)` : c; ctx.shadowBlur = 12; ctx.shadowColor = ctx.fillStyle; ctx.beginPath(); ctx.arc(b.x + Math.cos(ang) * R, b.y + Math.sin(ang) * R * .4, 2.6, 0, 6.28); ctx.fill(); }
+      ctx.shadowBlur = 0;
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  };
+
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  lp.addEventListener('pointerdown', e => { lp.setPointerCapture(e.pointerId); last = pos(e); stroke(last, last); });
+  lp.addEventListener('pointermove', e => {
+    if (!last) return;
+    const p = pos(e), d = Math.hypot(p.x - last.x, p.y - last.y), n = Math.max(1, Math.ceil(d / 6));
+    let prev = last;
+    for (let i = 1; i <= n; i++) { const q = { x: last.x + (p.x - last.x) * i / n, y: last.y + (p.y - last.y) * i / n }; stroke(prev, q); prev = q; }
+    last = p;
+  });
+  const up = () => last = null;
+  lp.addEventListener('pointerup', up); lp.addEventListener('pointercancel', up);
+
+  const loop = () => {
+    const s = shutterSec();
+    frame++;
+    if (s !== Infinity) {
+      // fade so a trail is ~95% gone after the shutter time; fade in larger, rarer steps to avoid 8-bit ghosting
+      const a = 1 - Math.pow(.05, 1 / (s * 60)), k = Math.max(1, Math.round(.05 / a));
+      if (frame % k === 0) { ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = `rgba(5,4,7,${Math.min(.3, a * k)})`; ctx.fillRect(0, 0, W, H); }
+    }
+    if (parts.length) {
+      ctx.globalCompositeOperation = 'lighter';
+      parts = parts.filter(p => (p.life -= .03) > 0);
+      parts.forEach(p => { ctx.strokeStyle = p.c; ctx.globalAlpha = p.life; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(p.x, p.y); p.x += p.vx; p.y += p.vy; p.vy += .06; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+    const el = (performance.now() - opened) / 1000;
+    $('hs').textContent = s === Infinity ? `Bulb · ${el.toFixed(0)} s open` : `${s} s exposure · trails fade`;
+    requestAnimationFrame(loop);
+  };
+
+  const demo = () => {
+    const pts = [], cx = W / 2, cy = H / 2;
+    for (let t = 0; t <= 1; t += .004) { const a = t * Math.PI * 6; const R = Math.min(W, H) * (.08 + .3 * t); pts.push({ x: cx + Math.cos(a) * R * 1.6, y: cy + Math.sin(a) * R }); }
+    const keep = { brush, color };
+    brush = 'torch'; color = 'rainbow';
+    let i = 1;
+    const step = () => { for (let k = 0; k < 4 && i < pts.length; k++, i++) stroke(pts[i - 1], pts[i]); if (i < pts.length) requestAnimationFrame(step); else { brush = keep.brush; color = keep.color; } };
+    step();
+  };
+
+  $('brush').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; brush = b.dataset.b; $('brush').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('sw').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; color = b.dataset.c; $('sw').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('sh').addEventListener('input', showShutter);
+  $('clear').onclick = () => { ctx.fillStyle = '#050407'; ctx.fillRect(0, 0, W, H); parts = []; opened = performance.now(); };
+  $('demo').onclick = demo;
+  showShutter();
+  requestAnimationFrame(() => { size(); demo(); loop(); });
+}
+</script>
+</body>
+</html>

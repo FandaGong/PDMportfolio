@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fanda Gong photography</title>
+<meta name="claude:search" content="A dark, darkroom-styled photography portfolio home page with a contact-sheet of eight genre frames that circle in grease pencil on hover. Visitors open each series: food, Cockatoo Island, indoor and outdoor portraits, photojournalism, photograms and cyanotypes, modernism and surrealism, and light photography. Also known as a photographer's website or online folio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero{padding-top:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(64px,13vw,190px);line-height:.9;letter-spacing:-.03em}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(24px,3vw,40px)}
+.hero .row p{font-size:18px;color:var(--dim);max-width:36ch;margin:0}
+.sheet{background:#0a0807;border-radius:4px;padding:clamp(10px,1.6vw,20px);box-shadow:0 30px 80px -30px #000}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);position:relative;padding:26px 0}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 50% 50%,#2a241f 0 4px,transparent 4.5px) 0 0/22px 12px repeat-x}
+.strip::before{top:6px}.strip::after{bottom:6px}
+.strip+.strip{border-top:1px dashed #2a241f}
+.fr{position:relative;display:block;text-decoration:none;aspect-ratio:4/3;overflow:visible}
+.fr img{width:100%;height:100%;object-fit:cover;border-radius:2px;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s;filter:grayscale(.35) brightness(.85)}
+.fr:hover img,.fr:focus-visible img{transform:scale(1.03);filter:none}
+.fr .lab{position:absolute;left:10px;bottom:8px;right:10px;font-family:var(--serif);font-size:clamp(18px,1.9vw,26px);line-height:1.05;color:#fff;text-shadow:0 2px 12px #000}
+.fr .num{position:absolute;top:-22px;left:2px;font-size:13px;color:#e0402f;opacity:.8;font-variant-numeric:tabular-nums}
+.fr svg.ring{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none;overflow:visible}
+.fr svg.ring path{fill:none;stroke:#e0402f;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease-out}
+.fr:hover svg.ring path,.fr:focus-visible svg.ring path{stroke-dashoffset:0}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip>.fr:nth-child(n+3){margin-top:22px}}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .35s,color .35s}
+.idx a:hover{padding-left:20px;color:var(--c)}
+.idx b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,60px);line-height:1.05}
+.idx span{color:var(--dim);font-size:15px;text-align:right;max-width:34ch}
+@media(max-width:600px){.idx a{grid-template-columns:minmax(0,1fr)}.idx span{text-align:left}}
+.peek{position:fixed;top:0;left:0;width:300px;aspect-ratio:4/3;pointer-events:none;z-index:40;border-radius:4px;overflow:hidden;opacity:0;transform:scale(.85);transition:opacity .25s,transform .25s;box-shadow:0 20px 60px #000}
+.peek.on{opacity:1;transform:scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:start;border-top:1px solid var(--line)}
+.intro h2{font-size:clamp(34px,4.6vw,60px)}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="home">
+<main>
+  <section class="band hero">
+    <div class="wrap">
+      <div class="row">
+        <h1>Fanda Gong</h1>
+        <p>Photography across food, portraiture, documentary, camera-less processes and light. Pick a frame on the contact sheet to open a series.</p>
+      </div>
+      <div class="sheet" id="sheet" aria-label="Contact sheet of series"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 style="margin-bottom:24px">Index of series</h2>
+      <ol class="idx" id="idx"></ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap intro">
+      <h2>Looking closely, in every kind of light.</h2>
+      <div>
+        <p class="lede">Each series has its own page and its own hands-on piece: a lighting studio for the portraits, a cyanotype you can expose in the sun, a canvas to light-paint on and a surrealist exquisite corpse to shuffle.</p>
+        <p><a class="btn" href="about.html" style="display:inline-grid;place-items:center;text-decoration:none">Read the artist bio</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+<script>
+{
+  const G = [
+    { id: 'food', href: 'food.html', label: 'Food photography', d: 'Texture, colour and the table from above', seed: 3 },
+    { id: 'cockatoo', href: 'cockatoo-island.html', label: 'Cockatoo Island', d: 'Sandstone, cranes and harbour light', seed: 2 },
+    { id: 'indoor', href: 'indoor-portraits.html', label: 'Indoor portraits', d: 'Window and studio light on a face', seed: 4 },
+    { id: 'outdoor', href: 'outdoor-portraits.html', label: 'Outdoor portraits', d: 'People in place, golden to blue hour', seed: 5 },
+    { id: 'journalism', href: 'photojournalism.html', label: 'Photojournalism', d: 'Stories told in sequence', seed: 6 },
+    { id: 'cyanotype', href: 'photograms-cyanotypes.html', label: 'Photograms & cyanotypes', d: 'Camera-less images made with sun and chemistry', seed: 2 },
+    { id: 'modernism', href: 'modernism-surrealism.html', label: 'Modernism & surrealism', d: 'Geometry, shadow and the dream image', seed: 3 },
+    { id: 'light', href: 'light-photography.html', label: 'Light photography', d: 'Long exposures and painting with light', seed: 4 }
+  ];
+  const plate = g => window.Art.plate(g.id, g.seed, 4 / 3);
+  const real = g => `images/${g.id}/01.jpg`;
+  const frame = (g, i) => `<a class="fr" href="${g.href}" data-cursor="Open">
+      <span class="num">${i + 1}A</span>
+      <img src="${plate(g)}" data-real="${real(g)}" alt="">
+      <span class="lab">${g.label}</span>
+      <svg class="ring" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 22 C 4 6, 60 -2, 92 10 C 102 22, 100 62, 86 74 C 60 84, 12 80, 5 60 C 0 44, 6 26, 22 14"/></svg>
+    </a>`;
+  document.getElementById('sheet').innerHTML = [0, 4].map(s => `<div class="strip">${G.slice(s, s + 4).map((g, k) => frame(g, s + k)).join('')}</div>`).join('');
+  document.querySelectorAll('[data-real]').forEach(im => { const t = new Image(); t.onload = () => { im.src = t.src; }; t.src = im.dataset.real; });
+
+  const idx = document.getElementById('idx');
+  const acc = { food: '#ef6a3a', cockatoo: '#d0814a', indoor: '#e2a75e', outdoor: '#86b8e0', journalism: '#e8463c', cyanotype: '#5b8ff0', modernism: '#f0cf3a', light: '#ff5c93' };
+  idx.innerHTML = G.map(g => `<li><a href="${g.href}" data-g="${g.id}" style="--c:${acc[g.id]}"><b>${g.label}</b><span>${g.d}</span></a></li>`).join('');
+
+  const peek = document.getElementById('peek'), pim = peek.querySelector('img');
+  if (matchMedia('(pointer:fine)').matches) {
+    idx.addEventListener('pointermove', e => {
+      const a = e.target.closest('a'); if (!a) return;
+      const g = G.find(x => x.id === a.dataset.g);
+      const src = document.querySelector(`.fr[href="${g.href}"] img`).src;
+      if (pim.src !== src) pim.src = src;
+      peek.classList.add('on');
+      peek.style.left = Math.min(e.clientX + 30, innerWidth - 320) + 'px';
+      peek.style.top = (e.clientY - 110) + 'px';
+    });
+    idx.addEventListener('pointerleave', () => peek.classList.remove('on'));
+  }
+}
+</script>
+</body>
+</html>
